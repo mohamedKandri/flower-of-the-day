@@ -14,7 +14,7 @@ void main() {
   float k = smoothstep(0.0, 1.0, clamp(uReveal * 1.7 - aRand.y * 0.7, 0.0, 1.0));
   float ph = aRand.x * 6.2831;
   vec3 p = position;
-  p += vec3(sin(uTime * 1.6 + ph), cos(uTime * 1.2 + ph * 1.3), sin(uTime * 0.9 + ph)) * 0.007 * aTip * uSway;
+  p += vec3(sin(uTime * 1.6 + ph), cos(uTime * 1.2 + ph * 1.3), sin(uTime * 0.9 + ph)) * 0.01 * aTip * uSway;
   p.x += sin(uTime * 0.21 + ph) * uSlide;
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * mv;

@@ -136,8 +136,8 @@ export class Bouquet {
       it.pivot.rotation.set(s.x, s.y, s.x * 0.5);
       it.pivot.scale.setScalar(1 + 0.012 * k * Math.sin((t * Math.PI * 2) / 9 + it.phase));
     }
-    this.root.position.y = 0.034 * k * Math.sin(t * 0.42) + 0.006 * breath * k;
-    this.root.rotation.y = 0.055 * k * Math.sin(t * 0.13);
+    this.root.position.y = 0.05 * k * Math.sin(t * 0.42) + 0.006 * breath * k;
+    this.root.rotation.y = 0.075 * k * Math.sin(t * 0.13);
   }
 
   dispose() {
