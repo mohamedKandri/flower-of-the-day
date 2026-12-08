@@ -69,7 +69,7 @@ body {
   font-family: 'Cormorant Garamond', 'Cormorant', Garamond, 'Times New Roman', serif;
   font-style: italic;
   font-weight: 300;
-  font-size: clamp(20px, min(3.4vh, 6.2vw), 38px);
+  font-size: clamp(18px, min(3.4vh, 5.6vw), 38px);
   letter-spacing: 0.04em;
   line-height: 1.2;
   text-shadow:
@@ -85,7 +85,7 @@ body {
   from {
     opacity: 0;
     filter: blur(6px);
-    letter-spacing: 0.22em;
+    letter-spacing: 0.1em;
   }
   to {
     opacity: 1;

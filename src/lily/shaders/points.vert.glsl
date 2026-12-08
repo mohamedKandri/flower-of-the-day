@@ -18,7 +18,7 @@ void main() {
 
   vec3 p = position;
   // petals flutter more towards their tips
-  p += normal * sin(uTime * 0.9 + ph * 0.05 + aU * 3.0) * 0.010 * aU * aU * uFlutter;
+  p += normal * sin(uTime * 0.9 + ph * 0.05 + aU * 3.0) * 0.017 * aU * aU * uFlutter;
   // living grain: each dot trembles a tiny bit
   p += aRand.xyz * 0.0012 * sin(uTime * 1.7 + ph);
   p = mix(position + aRand.xyz * 1.4, p, k);
