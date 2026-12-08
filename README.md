@@ -1,7 +1,6 @@
 # Flower of the day
 
-> Who needs flowers?
-> If u can code them!
+> This is ur flower of the day
 
 A generative bouquet of pink stargazer lilies, drawn from about 400,000 dots with Three.js, React and Vite.
 
