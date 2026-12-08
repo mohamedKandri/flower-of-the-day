@@ -71,11 +71,19 @@ export class LilyScene {
     const size = this.bounds.getSize(new THREE.Vector3());
     const center = this.bounds.getCenter(new THREE.Vector3());
     const portrait = aspect < 1;
-    const dW = size.x / ((portrait ? 0.96 : 0.9) * 2 * tanHalf * aspect);
-    const dH = size.y / ((portrait ? 0.88 : 0.92) * 2 * tanHalf);
+    // the bouquet fills the upper part of the screen; the caption sits underneath
+    const fillH = portrait ? 0.76 : 0.8;
+    const top = portrait ? 0.05 : 0.04;
+    const dW = size.x / ((portrait ? 0.74 : 0.9) * 2 * tanHalf * aspect);
+    const dH = size.y / (fillH * 2 * tanHalf);
     const distance = Math.max(dW, dH) + size.z * 0.5;
-    this.lookAt.copy(center);
-    this.basePos.set(center.x, center.y, center.z + distance);
+    const viewH = 2 * tanHalf * (distance - size.z * 0.5);
+    const occupied = size.y / viewH; // share of the screen height the bouquet really takes
+    const shift = (0.5 - (top + fillH - occupied / 2)) * viewH;
+    // near flowers look larger in perspective and lean right, so nudge the view on narrow screens
+    const nudgeX = portrait ? size.x * 0.06 : 0;
+    this.lookAt.set(center.x + nudgeX, center.y - shift, center.z);
+    this.basePos.set(center.x + nudgeX, center.y - shift, center.z + distance);
 
     // pixels per world unit at distance 1 (for dot sizes)
     const buffer = this.renderer.getDrawingBufferSize(new THREE.Vector2());
