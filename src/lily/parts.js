@@ -28,20 +28,20 @@ const C0 = new THREE.Color();
 const C1 = new THREE.Color();
 const OUT = new THREE.Color();
 
-const DOT = 0.0076; // world size of one stipple dot
+export const DOT = 0.0076; // world size of one stipple dot
 
-function frame(matrix) {
+export function frame(matrix) {
   return { m: matrix, n: new THREE.Matrix3().getNormalMatrix(matrix) };
 }
 
-function emitPoint(cloud, f, p, n, color, size, u, delay) {
+export function emitPoint(cloud, f, p, n, color, size, u, delay) {
   P.copy(p).applyMatrix4(f.m);
   N.copy(n).applyMatrix3(f.n).normalize();
   shade(OUT, color, N);
   cloud.add(P, N, OUT, size, u, Math.min(1, Math.max(0, delay)));
 }
 
-function randomUnit(rng, out) {
+export function randomUnit(rng, out) {
   const th = rng() * Math.PI * 2;
   const z = rng() * 2 - 1;
   const s = Math.sqrt(1 - z * z);
@@ -87,7 +87,7 @@ function lilyPetalColor(out, u, v, seed, rng) {
   return out.multiplyScalar(0.78 + 0.4 * rng());
 }
 
-function addPetal(cloud, hairs, f, params, colorFn, rng, opts) {
+export function addPetal(cloud, hairs, f, params, colorFn, rng, opts) {
   const geo = createPetalGeometry(110, 36);
   updatePetalGeometry(geo, params);
   const seed = params.seed;

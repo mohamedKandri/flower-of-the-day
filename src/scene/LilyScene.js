@@ -3,7 +3,6 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { Bouquet } from '../lily/Bouquet.js';
 import { createSharedUniforms } from '../lily/materials.js';
 import { cameraDrift, reveal } from '../lily/animation.js';
 
@@ -11,7 +10,7 @@ import { cameraDrift, reveal } from '../lily/animation.js';
  * Owns renderer, camera, post-processing, resize handling and the frame loop.
  */
 export class LilyScene {
-  constructor(container) {
+  constructor(container, BouquetClass) {
     this.container = container;
     this.isCoarse = window.matchMedia('(pointer: coarse)').matches;
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -31,7 +30,7 @@ export class LilyScene {
     this.shared = createSharedUniforms();
     const small = Math.min(window.innerWidth, window.innerHeight) < 700;
     const quality = this.isCoarse || small ? 0.55 : 1;
-    this.bouquet = new Bouquet(this.shared, { quality });
+    this.bouquet = new BouquetClass(this.shared, { quality });
     // fewer dots on small screens: make each one bigger so the surface stays closed
     this.shared.uDot.value = 1 / Math.sqrt(quality);
     this.bouquet.motion = this.reducedMotion ? 0.25 : 1;
@@ -81,7 +80,7 @@ export class LilyScene {
     const occupied = size.y / viewH; // share of the screen height the bouquet really takes
     const shift = (0.5 - (top + fillH - occupied / 2)) * viewH;
     // near flowers look larger in perspective and lean right, so nudge the view on narrow screens
-    const nudgeX = portrait ? size.x * 0.06 : 0;
+    const nudgeX = portrait ? size.x * (this.bouquet.viewNudgeX ?? 0.06) : 0;
     this.lookAt.set(center.x + nudgeX, center.y - shift, center.z);
     this.basePos.set(center.x + nudgeX, center.y - shift, center.z + distance);
 
