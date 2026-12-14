@@ -2,6 +2,7 @@ import { Bouquet } from './lily/Bouquet.js';
 import { IrisBouquet } from './iris/IrisBouquet.js';
 import { PoppyBouquet } from './poppy/PoppyBouquet.js';
 import { SunflowerBouquet } from './sunflower/SunflowerBouquet.js';
+import { TulipBouquet } from './tulip/TulipBouquet.js';
 
 /** The flowers the site can show. Any of them can be opened with ?flower=<id>. */
 export const FLOWERS = {
@@ -9,6 +10,7 @@ export const FLOWERS = {
   iris: { id: 'iris', Bouquet: IrisBouquet, label: 'A generative bouquet of blue bearded irises drawn from points in real time' },
   poppy: { id: 'poppy', Bouquet: PoppyBouquet, label: 'A generative bouquet of red poppies drawn from points in real time' },
   sunflower: { id: 'sunflower', Bouquet: SunflowerBouquet, label: 'A generative bouquet of sunflowers drawn from points in real time' },
+  tulip: { id: 'tulip', Bouquet: TulipBouquet, label: 'A generative bouquet of purple tulips drawn from points in real time' },
 };
 
 /**
@@ -20,6 +22,7 @@ export const CALENDAR = [
   ['2026-12-09', 'iris'],
   ['2026-12-10', 'poppy'],
   ['2026-12-13', 'sunflower'],
+  ['2026-12-15', 'tulip'],
 ];
 
 function localDateKey(d) {
