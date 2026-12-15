@@ -36,6 +36,7 @@ export const PETAL_DEFAULTS = {
   ruffleFreq: 17,
   rufflePhase: 0,
   edgeNoise: 0.035, // outline irregularity
+  crinkle: 0.006, // fine diagonal crinkle across the surface
   baseOffset: 0.035, // radial distance of the base from the axis
   zOffset: 0,
   seed: 0,
@@ -158,7 +159,7 @@ export function updatePetalGeometry(geometry, params) {
         Math.sin(u * p.ruffleFreq + seed * 5.0 + (v > 0 ? 0 : 1.9) + p.rufflePhase) *
         (w / p.width + 0.3);
       // small asymmetric ripple so the two halves never mirror
-      h += 0.006 * Math.sin(u * 31 + v * 4 + seed) * u;
+      h += (p.crinkle ?? 0.006) * Math.sin(u * 31 + v * 4 + seed) * u;
 
       const xr = x * ctw - h * stw;
       const hr = x * stw + h * ctw;

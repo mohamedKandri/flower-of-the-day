@@ -133,6 +133,19 @@ body {
   background-image: radial-gradient(circle, rgba(201, 162, 232, 0.85) 0 1px, transparent 1.4px);
 }
 
+/* the orchid: same caption, soft pink glow */
+.stage[data-flower='orchid'] .caption-text {
+  color: #ffffff;
+  text-shadow:
+    0 0 14px rgba(242, 201, 222, 0.55),
+    0 0 36px rgba(194, 24, 107, 0.4),
+    0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.stage[data-flower='orchid'] .caption-dots {
+  background-image: radial-gradient(circle, rgba(242, 201, 222, 0.85) 0 1px, transparent 1.4px);
+}
+
 @keyframes text-in {
   from {
     opacity: 0;
