@@ -4,6 +4,9 @@ uniform float uReveal;
 uniform float uPx;
 uniform float uFlutter;
 uniform float uDot;
+uniform float uFogNear; // distance fog, used by the garden only (off while uFogFar is 0)
+uniform float uFogFar;
+uniform float uKeep;   // share of dots still shown (the garden dissolves a patch dot by dot)
 
 attribute vec3 color;
 attribute vec4 aRand; // xyz scatter direction, w arrival delay
@@ -25,6 +28,8 @@ void main() {
 
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * mv;
+  if (fract(aRand.w * 37.0 + aRand.x * 11.0) > uKeep) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
   gl_PointSize = max(1.0, aSize * uDot * uPx / -mv.z * mix(1.8, 1.0, k));
-  vColor = color * (0.92 + 0.08 * sin(uTime * 1.3 + ph));
+  float fog = uFogFar > 0.0 ? 1.0 - 0.82 * smoothstep(uFogNear, uFogFar, -mv.z) : 1.0;
+  vColor = color * (0.92 + 0.08 * sin(uTime * 1.3 + ph)) * fog;
 }

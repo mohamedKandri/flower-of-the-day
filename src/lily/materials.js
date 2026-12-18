@@ -18,7 +18,8 @@ export function createPointsMaterial(shared, flutter = 1) {
   return new THREE.ShaderMaterial({
     vertexShader: pointsVert,
     fragmentShader: pointsFrag,
-    uniforms: { ...shared, uFlutter: { value: flutter } },
+    // uFade dims a whole cloud (the garden dims while a bouquet is in focus)
+    uniforms: { uFade: { value: 1 }, uKeep: { value: 1 }, uFogNear: { value: 0 }, uFogFar: { value: 0 }, ...shared, uFlutter: { value: flutter } },
   });
 }
 
@@ -26,7 +27,7 @@ export function createLinesMaterial(shared, { sway = 0, slide = 0 } = {}) {
   return new THREE.ShaderMaterial({
     vertexShader: linesVert,
     fragmentShader: linesFrag,
-    uniforms: { ...shared, uSway: { value: sway }, uSlide: { value: slide } },
+    uniforms: { uFade: { value: 1 }, uFogNear: { value: 0 }, uFogFar: { value: 0 }, ...shared, uSway: { value: sway }, uSlide: { value: slide } },
     transparent: true,
     depthWrite: false,
     blending: THREE.CustomBlending,
